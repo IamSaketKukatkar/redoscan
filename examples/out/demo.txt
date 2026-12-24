@@ -1,0 +1,38 @@
+redoscan 0.1.0: 1 file(s), 8 regex use(s), 8 distinct (3.32 s)
+
+ERROR (4)
+  examples/demo/webapp.py:12:9  RDS001 exponential-backtracking  [re.compile]
+      pattern: '^([a-zA-Z0-9])(([\\-.]|[_]+)?([a-zA-Z0-9]+))*(@){1}[a-z0-9]+[.]{1}(([a-z]{2,3})|([a-z]{2,3}[.]{1...
+      exponential backtracking confirmed: a 23-character input took 0.33 s; time multiplies by about 2.01 for every extra repetition of the pump
+      attack:  'aa' + 'a' * n + ' '
+      measured: 23 characters -> 0.330 s (x2.01 per repetition)
+  examples/demo/webapp.py:26:18  RDS002 polynomial-backtracking  [re.compile]
+      pattern: b'\\+OK.*(<[^>]+>)'
+      polynomial backtracking confirmed: a 25647-character input took 0.20 s; measured degree 2.0
+      attack:  '+OKa' + '<a' * n + '!'
+      measured: 25647 characters -> 0.202 s (degree 2.0)
+  examples/demo/webapp.py:39:12  RDS001 exponential-backtracking  [re.match]
+      pattern: '^(([a-z])+.)+[A-Z]([a-z])+$'
+      exponential backtracking confirmed: a 32-character input took 0.29 s; time multiplies by about 2.64 for every extra repetition of the pump
+      attack:  'a' + 'aa' * n + '\n'
+      measured: 32 characters -> 0.289 s (x2.64 per repetition)
+  examples/demo/webapp.py:47:12  RDS002 polynomial-backtracking  [re.search]
+      pattern: '.*.*=.*'
+      polynomial backtracking confirmed: a 1105-character input took 0.30 s; measured degree 3.0
+      attack:  'a' + 'a' * n + '\n'
+      measured: 1105 characters -> 0.303 s (degree 3.0)
+
+WARNING (2)
+  examples/demo/webapp.py:29:24  RDS003 quadratic-search  [re.compile]
+      pattern: b'\\+OK.[^<]*(<.*>)'
+      quadratic rescan in unanchored search confirmed: a 16811-character input took 0.26 s; measured degree 2.0
+      attack:  '' + '+OKaa' * n + '!'
+      measured: 16811 characters -> 0.262 s (degree 2.0)
+  examples/demo/webapp.py:43:12  RDS003 quadratic-search  [re.sub]
+      pattern: '^[\\s\\u200c]+|[\\s\\u200c]+$'
+      quadratic rescan in unanchored search confirmed: a 8208-character input took 0.32 s; measured degree 2.0
+      attack:  'a' + ' ' * n + 'a'
+      measured: 8208 characters -> 0.321 s (degree 2.0)
+
+Summary: 2 exponential, 2 polynomial, 2 quadratic-search, 0 not confirmed, 1 suppressed
+  note: 1 regex call(s) with a non-literal pattern were not analysed

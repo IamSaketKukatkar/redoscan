@@ -1,0 +1,325 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "redoscan",
+          "version": "0.1.0",
+          "informationUri": "https://github.com/IamSaketKukatkar/redoscan",
+          "rules": [
+            {
+              "id": "RDS001",
+              "name": "ExponentialBacktracking",
+              "shortDescription": {
+                "text": "Regular expression with exponential backtracking"
+              },
+              "fullDescription": {
+                "text": "Two different loops can read the same text (for example a quantifier inside a quantifier). On a crafted input the matching time doubles with every extra character."
+              },
+              "helpUri": "https://github.com/IamSaketKukatkar/redoscan#what-the-rules-mean",
+              "help": {
+                "text": "Two different loops can read the same text (for example a quantifier inside a quantifier). On a crafted input the matching time doubles with every extra character. Fix: remove the overlap between the loops, anchor the pattern, or limit the input length."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-1333",
+                  "performance"
+                ],
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "RDS002",
+              "name": "PolynomialBacktracking",
+              "shortDescription": {
+                "text": "Regular expression with polynomial backtracking"
+              },
+              "fullDescription": {
+                "text": "Two loops in a row can read the same text (for example \\d+\\d+). On a crafted input the matching time grows with the square or cube of the input length."
+              },
+              "helpUri": "https://github.com/IamSaketKukatkar/redoscan#what-the-rules-mean",
+              "help": {
+                "text": "Two loops in a row can read the same text (for example \\d+\\d+). On a crafted input the matching time grows with the square or cube of the input length. Fix: remove the overlap between the loops, anchor the pattern, or limit the input length."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-1333",
+                  "performance"
+                ],
+                "security-severity": "5.3"
+              }
+            },
+            {
+              "id": "RDS003",
+              "name": "QuadraticSearch",
+              "shortDescription": {
+                "text": "Unanchored search that rescans the input (quadratic)"
+              },
+              "fullDescription": {
+                "text": "The pattern is used unanchored and starts with a loop that can fail late, so the engine rescans the rest of the input from every start position. Time grows with the square of the input length."
+              },
+              "helpUri": "https://github.com/IamSaketKukatkar/redoscan#what-the-rules-mean",
+              "help": {
+                "text": "The pattern is used unanchored and starts with a loop that can fail late, so the engine rescans the rest of the input from every start position. Time grows with the square of the input length. Fix: remove the overlap between the loops, anchor the pattern, or limit the input length."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-1333",
+                  "performance"
+                ],
+                "security-severity": "3.1"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "RDS001",
+          "level": "error",
+          "message": {
+            "text": "exponential backtracking confirmed: a 23-character input took 0.33 s; time multiplies by about 2.01 for every extra repetition of the pump. Pattern: '^([a-zA-Z0-9])(([\\\\-.]|[_]+)?([a-zA-Z0-9]+))*(@){1}[a-z0-9]+[.]{1}(([a-z]{2,3})|([a-z]{2,3}[.]{1}[a-z]{2,3}))$'. Attack string: 'aa' + 'a' * n + ' '"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/demo/webapp.py"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 9,
+                  "endLine": 14
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "redoscanPattern/v1": "edeca621f5e80ee155e302952914576e"
+          },
+          "properties": {
+            "status": "exponential",
+            "mode": "search",
+            "confirmed": true,
+            "measuredDegree": 13.83,
+            "slowestSeconds": 0.3301,
+            "slowestLength": 23
+          }
+        },
+        {
+          "ruleId": "RDS002",
+          "level": "error",
+          "message": {
+            "text": "polynomial backtracking confirmed: a 25647-character input took 0.20 s; measured degree 2.0. Pattern: b'\\\\+OK.*(<[^>]+>)'. Attack string: '+OKa' + '<a' * n + '!'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/demo/webapp.py"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 18,
+                  "endLine": 26
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "redoscanPattern/v1": "1625ba2fcca0a07a37a8382e930bc034"
+          },
+          "properties": {
+            "status": "polynomial",
+            "mode": "search",
+            "confirmed": true,
+            "measuredDegree": 2.05,
+            "slowestSeconds": 0.2022,
+            "slowestLength": 25647
+          }
+        },
+        {
+          "ruleId": "RDS003",
+          "level": "warning",
+          "message": {
+            "text": "quadratic rescan in unanchored search confirmed: a 16811-character input took 0.26 s; measured degree 2.0. Pattern: b'\\\\+OK.[^<]*(<.*>)'. Attack string: '' + '+OKaa' * n + '!'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/demo/webapp.py"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 24,
+                  "endLine": 29
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "redoscanPattern/v1": "9791e2cbd231feef587157d0d77981e6"
+          },
+          "properties": {
+            "status": "polynomial",
+            "mode": "search",
+            "confirmed": true,
+            "measuredDegree": 2.01,
+            "slowestSeconds": 0.2616,
+            "slowestLength": 16811
+          }
+        },
+        {
+          "ruleId": "RDS001",
+          "level": "error",
+          "message": {
+            "text": "exponential backtracking confirmed: a 32-character input took 0.29 s; time multiplies by about 2.64 for every extra repetition of the pump. Pattern: '^(([a-z])+.)+[A-Z]([a-z])+$'. Attack string: 'a' + 'aa' * n + '\\n'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/demo/webapp.py"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 12,
+                  "endLine": 39
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "redoscanPattern/v1": "59fa422572f0ecd13eab24dc16b7d21f"
+          },
+          "properties": {
+            "status": "exponential",
+            "mode": "match",
+            "confirmed": true,
+            "measuredDegree": 13.47,
+            "slowestSeconds": 0.2891,
+            "slowestLength": 32
+          }
+        },
+        {
+          "ruleId": "RDS003",
+          "level": "warning",
+          "message": {
+            "text": "quadratic rescan in unanchored search confirmed: a 8208-character input took 0.32 s; measured degree 2.0. Pattern: '^[\\\\s\\\\u200c]+|[\\\\s\\\\u200c]+$'. Attack string: 'a' + ' ' * n + 'a'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/demo/webapp.py"
+                },
+                "region": {
+                  "startLine": 43,
+                  "startColumn": 12,
+                  "endLine": 43
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "redoscanPattern/v1": "a1dbf9e21f7e53a2b87598ed9f2c5d46"
+          },
+          "properties": {
+            "status": "polynomial",
+            "mode": "search",
+            "confirmed": true,
+            "measuredDegree": 2.03,
+            "slowestSeconds": 0.3214,
+            "slowestLength": 8208
+          }
+        },
+        {
+          "ruleId": "RDS002",
+          "level": "error",
+          "message": {
+            "text": "polynomial backtracking confirmed: a 1105-character input took 0.30 s; measured degree 3.0. Pattern: '.*.*=.*'. Attack string: 'a' + 'a' * n + '\\n'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/demo/webapp.py"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 12,
+                  "endLine": 47
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "redoscanPattern/v1": "01e5b4587bb46e1de09fc142c13e8403"
+          },
+          "properties": {
+            "status": "polynomial",
+            "mode": "search",
+            "confirmed": true,
+            "measuredDegree": 2.96,
+            "slowestSeconds": 0.303,
+            "slowestLength": 1105
+          }
+        },
+        {
+          "ruleId": "RDS001",
+          "level": "error",
+          "message": {
+            "text": "exponential backtracking confirmed: a 23-character input took 0.35 s; time multiplies by about 2.01 for every extra repetition of the pump. Pattern: '^(\\\\w+\\\\s?)*$'. Attack string: 'a' + 'a' * n + '-'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/demo/webapp.py"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 12,
+                  "endLine": 56
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "redoscanPattern/v1": "1d06e4b2ca8fbab0fc9d2b9fefb5437b"
+          },
+          "properties": {
+            "status": "exponential",
+            "mode": "match",
+            "confirmed": true,
+            "measuredDegree": 13.85,
+            "slowestSeconds": 0.3519,
+            "slowestLength": 23
+          },
+          "suppressions": [
+            {
+              "kind": "inSource",
+              "justification": "redoscan: ignore comment"
+            }
+          ]
+        }
+      ],
+      "columnKind": "unicodeCodePoints"
+    }
+  ]
+}
