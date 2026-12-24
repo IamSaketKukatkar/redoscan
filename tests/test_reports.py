@@ -1,4 +1,6 @@
+import html
 import json
+import os
 
 import pytest
 
@@ -7,6 +9,8 @@ from redoscan.reports import html as html_report
 from redoscan.reports import json_out, sarif, text
 
 NASTY = "<script>alert(1)</script>\"'&"
+# Windows does not allow < or > in a file name.
+NASTY_NAME = "app &b.py" if os.name == "nt" else "app <b>.py"
 
 
 @pytest.fixture(scope="module")
@@ -20,7 +24,7 @@ def report(tmp_path_factory):
         'D = re.compile("(d+)+$")  # redoscan: ignore\n'
         'E = re.compile("^ok$")\n'
     )
-    (root / "app <b>.py").write_text(code, encoding="utf-8")
+    (root / NASTY_NAME).write_text(code, encoding="utf-8")
     return scanner.scan_paths([str(root)], dynamic=False)
 
 
@@ -85,7 +89,7 @@ def test_html_is_escaped_and_locked_down(report):
     page = html_report.render(report)
     assert NASTY not in page and "<script" not in page.lower()
     assert "&lt;script&gt;" in page
-    assert "app &lt;b&gt;.py" in page
+    assert html.escape(NASTY_NAME) in page
     assert 'http-equiv="Content-Security-Policy"' in page
     assert "default-src &#x27;none&#x27;" in page and "script-src &#x27;none&#x27;" in page
     assert "style-src &#x27;sha256-" in page
