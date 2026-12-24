@@ -1,0 +1,5 @@
+# python benchmarks/differential.py   (2026-12-24)
+plain          patterns= 16434 checks= 197208 mismatches=0
+nullable_loop  patterns=  3566 checks=  42792 mismatches=111
+accept/reject disagreements: 0
+seed=20261224 python=3.12.16 seconds=16.4

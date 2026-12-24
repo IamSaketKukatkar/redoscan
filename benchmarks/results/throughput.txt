@@ -1,0 +1,7 @@
+# python benchmarks/throughput.py <stdlib> <folder with the 100 unpacked packages>   (2026-12-24, machine under heavy load)
+python 3.12.16 on Darwin arm64
+files read: 9719 (106.7 MB) in 175.6 s wall
+distinct regexes: 1815, flagged by the static analysis: 800
+static analysis: 2.61 s CPU, 8.68 s wall
+throughput: 694 regexes per CPU-second (209 per wall-second)
+slowest single regex: 207 ms

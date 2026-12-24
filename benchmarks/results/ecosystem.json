@@ -1,0 +1,67 @@
+{
+ "tool": "redoscan 0.1.0",
+ "date": "2026-12-24",
+ "python": "3.12.16",
+ "machine": "Darwin arm64",
+ "settings": {
+  "max_length": 30000,
+  "step_timeout": 3.0,
+  "jobs": 4
+ },
+ "excluded_folders": [
+  "test",
+  "tests",
+  "idle_test",
+  "site-packages",
+  "testing"
+ ],
+ "stdlib": {
+  "files_scanned": 685,
+  "megabytes_scanned": 11.4,
+  "regex_uses": 317,
+  "distinct_regexes": 287,
+  "non_literal_patterns_not_analysed": 62,
+  "invalid_or_too_large": 0,
+  "flagged_by_static_analysis": 120,
+  "confirmed_exponential": 0,
+  "confirmed_polynomial": 10,
+  "confirmed_quadratic_search": 41,
+  "not_confirmed": 69,
+  "files_skipped": 0,
+  "static_seconds": 1.49,
+  "confirm_seconds": 39.6,
+  "confirmed_total": 51,
+  "slowest_example": {
+   "kind": "polynomial",
+   "input_characters": 376,
+   "seconds": 0.317,
+   "killed_at_timeout": false
+  }
+ },
+ "pypi_top": {
+  "files_scanned": 8676,
+  "megabytes_scanned": 95.3,
+  "regex_uses": 1899,
+  "distinct_regexes": 1774,
+  "non_literal_patterns_not_analysed": 430,
+  "invalid_or_too_large": 0,
+  "flagged_by_static_analysis": 856,
+  "confirmed_exponential": 6,
+  "confirmed_polynomial": 171,
+  "confirmed_quadratic_search": 307,
+  "not_confirmed": 372,
+  "files_skipped": 358,
+  "static_seconds": 7.52,
+  "confirm_seconds": 365.0,
+  "confirmed_total": 484,
+  "slowest_example": {
+   "kind": "exponential",
+   "input_characters": 27,
+   "seconds": 0.561,
+   "killed_at_timeout": false
+  },
+  "packages_scanned": 100,
+  "packages_with_a_confirmed_error": 16,
+  "package_list_fetched": "2026-12-24"
+ }
+}
