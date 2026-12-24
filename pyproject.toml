@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "redoscan"
+version = "0.1.0"
+description = "Find regular expressions vulnerable to catastrophic backtracking (ReDoS) in Python code, and prove each finding with a measured attack string."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Saket Kukatkar" }]
+keywords = ["security", "redos", "regex", "static-analysis", "sarif", "nfa", "ci"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+redoscan = "redoscan.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/IamSaketKukatkar/redoscan"
+
+[tool.setuptools]
+packages = ["redoscan", "redoscan.reports"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = ["examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501", "RUF001", "RUF003"]  # line length is handled by `ruff format`; tests use unicode on purpose
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
